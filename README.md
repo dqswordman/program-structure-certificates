@@ -4,7 +4,7 @@ Wenzhang Du · Independent Researcher, China · arXiv preprint, November 2026
 
 [Paper · arXiv:2611.24975](https://arxiv.org/abs/2611.24975) · [Technical report](https://dqswordman.github.io/technical-reports/program-structure-certificates/) · [中文伴读](https://dqswordman.github.io/zh/technical-reports/program-structure-certificates/) · [Interactive Space](https://huggingface.co/spaces/DQSWORDMAN/program-structure-certificates)
 
-Six demonstrations can be consistent with either a one-rule shortcut or a two-rule reference program. Change one example and test every legal single rule. This repository links that proof of minimum length to the programs two language models produced on the paired tasks and to their behavior on new strings.
+One of six demonstrations can decide whether a second replacement rule is necessary. Enumerate the legal one-rule programs for each task, then compare the same model on the control task and its certified two-rule partner. The release contains 120 reference families and separate tests on displayed examples, hidden examples and new strings.
 
 [Reproduction guide](docs/reproduction.md) · [Result map](docs/result-map.csv) · [Data provenance](DATA_PROVENANCE.md) · [Frozen artifact v1.0.0](https://github.com/dqswordman/program-structure-certificates/tree/v1.0.0)
 

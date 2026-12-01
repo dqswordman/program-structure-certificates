@@ -1,5 +1,7 @@
 # Reproduction
 
+The paired plot fixes the five shared examples. Within each model it subtracts control from separation for the displayed tasks and the hidden distinguishing pairs. Each interval belongs to its own contrast.
+
 Use [v1.0.0](https://github.com/dqswordman/program-structure-certificates/tree/v1.0.0) for the frozen research artifact. Run the commands from the repository root.
 
 The quick check follows one paired task through the proof of minimum program length. The full replay compares the saved programs on displayed examples, hidden distinguishing pairs and new strings.
@@ -27,3 +29,7 @@ The full replay uses text and selected programs from precomputed trajectories. M
 ## Paper coverage
 
 The base-count panel uses shared family IDs and the original paired-family analysis. At bases three and four the certified cohort contains 119 families, while at bases five and six it contains 120. The base-five point estimates for Qwen and Olmo correspond to the original held-out evaluation. The original adjusted intervals and the historical studies listed in [release scope](../RELEASE_SCOPE.txt) are documented separately. [Result map](result-map.csv) · [Readout and bootstrap contract](../data/analysis_contract.json)
+
+## Redraw the paired comparison
+
+Run `python scripts/render_paired_comparison.py` from the repository root with Matplotlib installed. The script reads the saved result tables and produces the editable SVG and the PNG used in the current web report.

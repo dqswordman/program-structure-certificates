@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 3459,
-      "sha256": "768c776f636724b48d38883a7f2731f2556531bb554567802a4604421a48d751"
+      "size_bytes": 3491,
+      "sha256": "fe449e8fcfd6108870f617c563dee40134e18b11f223735076f6da9a405ea9a5"
     },
     {
       "path": "RELEASE_SCOPE.txt",
@@ -495,9 +495,8 @@
     },
     {
       "path": "docs/companion.json",
-      "role": "public_edition_material",
-      "size_bytes": 16752,
-      "sha256": "66d8e28d1bb832a85302d8f516e14a903067c14f8938b46feefe5cb2dfdf8aaa"
+      "size_bytes": 18174,
+      "sha256": "199d8e297f131bc24e2c8a78089cf411efd8a559d35baac7e9da9791047bfbde"
     },
     {
       "path": "docs/figures/construction.pdf",
@@ -508,6 +507,16 @@
       "path": "docs/figures/construction.png",
       "size_bytes": 140513,
       "sha256": "73c9776e67c7fdb2524682b4a4759aa2a319843c7a667b2429cad369799291e1"
+    },
+    {
+      "path": "docs/figures/paired-comparison.png",
+      "size_bytes": 61605,
+      "sha256": "bbb5da226edf3aac7236bb0bcdbf45fb414e6b344a83ff7c133cbbd6a8e1e7a5"
+    },
+    {
+      "path": "docs/figures/paired-comparison.svg",
+      "size_bytes": 10967,
+      "sha256": "88882d057e1a20a8c41e43f9e645f67741473248bed2b9914a7440ab58d080b5"
     },
     {
       "path": "docs/maintenance.md",
@@ -521,20 +530,18 @@
     },
     {
       "path": "docs/report.en.md",
-      "role": "public_edition_material",
-      "size_bytes": 6571,
-      "sha256": "fe139384fb2974f72d4b943e268063a840c8ac73f4af8234adb19595f01b68a1"
+      "size_bytes": 7168,
+      "sha256": "5899048bb85a0e54117caff73e093ccc1da2dfb29c4193303f194722258ea88e"
     },
     {
       "path": "docs/report.zh.md",
-      "role": "public_edition_material",
-      "size_bytes": 6388,
-      "sha256": "313131606ad9a650db531a4039a4bf342b79594934c7f74618810cb2155ba62a"
+      "size_bytes": 6747,
+      "sha256": "70def9c1c449af4a4117afba97e7ef25dbda0a546a71f2ab3c523dd762dec290"
     },
     {
       "path": "docs/reproduction.md",
-      "size_bytes": 2393,
-      "sha256": "fd6a2fb397084bd20fd670c6fecef54eeb9d976a1333413754b9a94848bc5299"
+      "size_bytes": 2851,
+      "sha256": "271af4d214f462ab0eebaa87d309cc2dc16474b128e4c332132ba5fafc226ea3"
     },
     {
       "path": "docs/reproduction_report.json",
@@ -847,6 +854,11 @@
       "sha256": "e0bae04da43d16062a0118f3c6aafd5b1744ebd70cada6db278288385950f5eb"
     },
     {
+      "path": "scripts/render_paired_comparison.py",
+      "size_bytes": 2739,
+      "sha256": "2c13d90a944286bb3330e24a1cc02bd93e4f0bd697c1718439f6eebd95c00ea5"
+    },
+    {
       "path": "scripts/render_reports.py",
       "role": "public_edition_material",
       "size_bytes": 2109,
@@ -854,9 +866,8 @@
     },
     {
       "path": "space/README.md",
-      "role": "public_edition_material",
-      "size_bytes": 1383,
-      "sha256": "ddae9445a22a5f5e3781034d51d1b2bc7744ba094a202a37345acba5b15738fc"
+      "size_bytes": 1346,
+      "sha256": "641548cc8ad5bdb7f3699abf149f3aaccb877fd051e46d64b1795c8a38959ac7"
     },
     {
       "path": "space/explore.js",
@@ -866,9 +877,8 @@
     },
     {
       "path": "space/index.html",
-      "role": "public_edition_material",
-      "size_bytes": 4495,
-      "sha256": "1e069cefafcd420aac065885b8e3e3ddb8fa7e0b3e1d7c94e3d945d473293fa5"
+      "size_bytes": 4535,
+      "sha256": "f4a4c45c69dc49fef1233910a8e76d64dabba10729706d334057cc25acd3f3b6"
     },
     {
       "path": "space/style.css",
