@@ -11,8 +11,8 @@
     {
       "path": ".github/workflows/publish-hugging-face.yml",
       "role": "public_edition_material",
-      "size_bytes": 1546,
-      "sha256": "a5fef3cf1c9bb815456f0cfdf4ba9b923d63f7b9997f75aee2e273f35dd6c5e0"
+      "size_bytes": 1894,
+      "sha256": "5305c65a7f2df3588c06136ef2e6396a2e8a432fbdb782eda41ab70cdc42982a"
     },
     {
       "path": ".gitignore",
