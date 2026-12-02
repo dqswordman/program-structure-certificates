@@ -1,6 +1,6 @@
 # Reproduction
 
-The paired plot fixes the five shared examples. Within each model it subtracts control from separation for the displayed tasks and the hidden distinguishing pairs. Each interval belongs to its own contrast.
+Fix the five shared examples within each family. The enumerator tests whether any one-rule program fits the sixth example. The paired model results then score displayed completion, the hidden distinguishing pair and new inputs separately.
 
 Use [v1.0.0](https://github.com/dqswordman/program-structure-certificates/tree/v1.0.0) for the frozen research artifact. Run the commands from the repository root.
 

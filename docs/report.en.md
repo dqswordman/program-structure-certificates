@@ -1,67 +1,71 @@
-# Certifying when a second replacement rule is required
+# One changed example can rule out every one-rule program
 
-Wenzhang Du · arXiv:2611.24975v1 · v1.0.2 · 2026-12-01
+Wenzhang Du · v1.1.0 · 2026-12-01
 
-Change the sixth demonstration while keeping the same two-rule reference program. A finite search checks that every legal one-rule alternative fails. With five shared examples across 120 families, Qwen3-8B completed 67 control tasks and 12 tasks requiring both rules, yet its success on a hidden distinguishing pair rose 9.17 percentage points.
+[Download the report PDF](report.en.pdf)
 
-## One changed example eliminates a shortcut
+A two-rule program can generate six examples that a single rule also fits. Exhausting the legal one-rule alternatives certifies when changing the sixth example makes two rules necessary. With five shared examples in 120 matched families, Qwen3-8B solved 67 control tasks and 12 certified two-rule tasks. Its success on a hidden distinguishing pair rose 9.17 percentage points, yet agreement with the reference on new strings activating both rules was only 2.76% in the two-rule condition. Those tests measure different kinds of success.
 
-A task shows six input–output pairs. Five stay fixed. In the control, the sixth maps iiiexa to iiiazy. Replacing exa with azy fits all six, but so does a longer program that first replaces ex with azw and then wa with y. The displayed outputs alone allow either explanation.
+## Two explanations fit until the sixth example changes
 
-In the matched separation task the final pair becomes wbawex → wbayzw. The shortcut leaves wbawex unchanged. The two-step program produces wbawazw after its first rule and wbayzw after its second. All other demonstrations stay fixed. The figure traces both explanations on this archived task.
+RobustFill learns string transformations from examples. Here the question is what the examples logically require within a specified language. A model can match every displayed output with a shortcut whenever those outputs also admit a shorter program. Holding the reference program fixed while replacing one example changes that requirement in a way that can be proved before either model runs.
+
+In the control task, replacing exa with azy explains all six demonstrations, including iiiexa → iiiazy. The two-rule reference also fits. Substitute wbawex → wbayzw for the last pair. Now the shortcut leaves the input unchanged, whereas the reference first produces wbawazw and then wbayzw. The first five demonstrations are identical.
 
 ![Worked example comparing the control and separation demonstrations and the one- and two-rule programs.](figures/construction.png)
 
-Figure 1. Read the last demonstration under each program. Both programs fit the control, but only the two-step reference produces wbayzw on the changed input. Enumeration checks every legal single rule.
+Five examples and the reference program stay fixed. The replacement sixth example defeats the one-rule shortcut. Exhaustive testing of all legal single rules, together with the two-rule witness, establishes the new minimum.
 
-## A finite certificate for minimum length
+[Source](https://github.com/dqswordman/program-structure-certificates/blob/v1.0.0/fixtures/end_to_end.json)
 
-Here a rule replaces every non-overlapping occurrence of a literal string. Rules run in sequence. The study fixes a finite alphabet, a left-hand side of one to three characters and a right-hand side of up to three. A changed output rules out the empty program. The verifier enumerates the legal one-rule explanations and executes a two-rule witness.
+## A lower bound from enumeration, an upper bound from execution
 
-One legal single rule fits the control and none fits its partner. A changed output also excludes the empty program. Because the reference executes successfully in both tasks, these checks fix the minimum lengths at one and two. The verifier uses only the displayed pairs, before either model sees them. Its guarantee is relative to the specified replacement language and rule lengths.
+One rule replaces all non-overlapping occurrences of a literal string. The alphabet is finite, the left side has one to three characters and the right side has at most three. For each task the verifier enumerates every legal rule and tests it against all displayed pairs. Any changed output rules out the zero-rule identity.
 
-## Displayed tasks and hidden distinguishing pairs
+The control has a surviving one-rule solution. Its partner has none, and the executable two-rule reference succeeds on both. Together these checks establish minimum lengths one and two. They say exactly what is identifiable about length in this language, even when several programs share that minimum.
 
-The control and separation tasks share their reference program and five examples in the comparison below. Only the sixth example changes. Success on all displayed pairs, on a hidden pair deliberately chosen to distinguish programs, and on new strings measures three different behaviors. Each difference pairs tasks from the same reference family.
+## Displayed-task success falls while a hidden test improves
 
-Each of the 120 reference families supplies matched control and separation tasks with three to six shared examples, plus one arm-specific example. The panel contains 1,440 new trajectories and 480 previously saved base-five trajectories for Qwen3-8B and Olmo-3-7B-Think. The certified comparison uses 119 families at bases three and four and all 120 at bases five and six.
-
-With five shared examples, Qwen satisfies all displayed pairs in 67 of 120 control tasks and 12 of their partners. Olmo’s counts are 52 and 15. Both models are more likely to pass a separate input–output pair omitted from both prompts. The table pairs tasks by reference family. Differences are in percentage points, with pointwise 95% intervals.
+At five shared examples, each of 120 families contributes both tasks. Qwen3-8B finishes 67 control tasks and 12 two-rule tasks, a drop of 45.83 percentage points (paired 95% interval 36.67 to 55.00 points in magnitude). Olmo-3-7B-Think finishes 52 and 15, respectively. The programs are tested under the same definition of displayed success in each arm.
 
 ![With five shared examples, both models complete fewer displayed tasks and succeed more often on the hidden pair.](figures/paired-comparison.png)
 
 Matched control and separation tasks from 120 families share five demonstrations. Points subtract control from separation. Lines are pointwise paired 95% intervals. The hidden pair was chosen to distinguish programs.
+
+[Source](https://github.com/dqswordman/program-structure-certificates/blob/v1.0.0/results/PRIMARY_PANEL_READABLE.csv)
+
+The held-out test uses an input–output pair chosen to expose a program difference and omitted from both prompts. Its success rate rises by 9.17 points for Qwen (4.17 to 15.00) and 11.67 for Olmo (6.67 to 17.50). Pairing is by reference family. Both estimates have pointwise intervals. Across the wider three- to six-shared-example panel, 119 families pass certification at three and four, and 120 at five and six.
+
+Five shared demonstrations and one changed demonstration, with 120 matched families per model. Δ is separation minus control. Across all eight settings, displayed completion falls by 23.53–45.83 points while hidden-test success rises by 8.40–13.45 points.
 
 | Model | Displayed, control → separation | Displayed Δ (pp) | Hidden pair Δ (pp) |
 | --- | --- | --- | --- |
 | Qwen3-8B | 67 → 12 / 120 | −45.83 [−55.00, −36.67] | +9.17 [+4.17, +15.00] |
 | Olmo-3-7B-Think | 52 → 15 / 120 | −30.83 [−40.83, −20.83] | +11.67 [+6.67, +17.50] |
 
-Five shared demonstrations and one changed demonstration, with 120 matched families per model. Δ is separation minus control. Across all eight settings, displayed completion falls by 23.53–45.83 points while hidden-test success rises by 8.40–13.45 points.
+[Source](https://github.com/dqswordman/program-structure-certificates/blob/v1.0.0/results/PRIMARY_PANEL_READABLE.csv)
 
-## Behavior on new strings
+## Scope of the certificate on unseen strings
 
-The hidden pair was chosen to distinguish programs. A second evaluation draws 32 uniform strings and 32 strings that activate both reference rules for each family. Uniform-input agreement falls in every model and base-count setting. Of the 3,840 uniform inputs, 3,325 map to themselves under the reference.
+A deliberately distinguishing pair tests one behavior. A separate evaluation draws 32 uniform inputs and 32 inputs that activate both reference rules per family. With five shared examples, agreement on the second group is 2.76% for Qwen and 2.01% for Olmo in the two-rule condition. Across settings it ranges from 1.93% to 5.78%.
 
-On strings that activate both reference rules, programs returned for the separation task agree with the reference on only 1.93–5.78% of inputs across settings. With five shared examples, agreement is 2.76% for Qwen and 2.01% for Olmo. Passing one test chosen to expose a shortcut leaves substantial uncertainty about what the program does on other strings.
+Of the 3,840 uniform inputs, 3,325 are unchanged by the reference, so input selection changes what agreement can reveal. The certificate concerns the shortest explanation of the displayed examples. Performance on new strings requires specifying the distribution of those strings.
 
-## An unchanged output can rule out a shorter program
+## An unchanged output can eliminate a shortcut
 
-In another family, the reference replaces f with fdd and then db with c. The displayed string iyxbdc stays unchanged. The candidate rule b → dc would return iyxdcdc, so this apparently uneventful example excludes it. Removing the example at the smaller demonstration counts restores a one-rule solution. The family was selected from this change in its certificate before examining model outcomes.
+In a family selected by its certificate, the reference applies f → fdd and then db → c. The displayed input iyxbdc remains iyxbdc. The competing rule b → dc would output iyxdcdc, so this unchanged example rules it out. Removing the example at smaller demonstration counts restores a one-rule explanation. The choice of family used only the certificate, before inspecting model outcomes.
 
-## Verify a certificate and replay the outcome tables
+## Run the certificate, then replay the model comparison
 
-Extract the release, enter its top-level folder and run the first two commands with Python 3.11 or later. The third uses NumPy and writes to a new directory. It verifies 960 certificates, 7,680 reference labels and the saved programs, then compares the three reconstructed tables with their archived counterparts.
+The fixture runs the one-rule search and the two-rule witness on the worked pair. The saved trajectories support a different check, counting displayed and hidden successes within matched families. The archive contains 1,440 new trajectories and 480 previously saved ones. Both steps run on CPU.
 
-The 120-family experiment can be replayed from the released task specifications and saved trajectories. The result map separately lists the earlier discovery and timed-search studies. For the retrospective list of 1,008 tasks, the historical sampling and filtering steps remain unresolved, which limits what that list can establish about task frequencies.
-
-```sh
+~~~sh
 python -B verify_manifest.py
 python -B replay_fixture.py
 python -B reproduce.py --out replay
-```
+~~~
 
-## Sources
+## References and materials
 
 - [Paper and version history · arXiv](https://arxiv.org/abs/2611.24975)
 - [Version 1 with appendix · HTML](https://arxiv.org/html/2611.24975v1)
@@ -71,3 +75,4 @@ python -B reproduce.py --out replay
 - [Identity-example certificate](https://github.com/dqswordman/program-structure-certificates/blob/v1.0.0/worked_case.json)
 - [Paper-to-artifact result map](https://github.com/dqswordman/program-structure-certificates/blob/v1.0.0/docs/result-map.csv)
 - [Interactive certificate explorer](https://huggingface.co/spaces/DQSWORDMAN/program-structure-certificates)
+- [RobustFill, learning programs from examples](https://arxiv.org/abs/1703.07469)

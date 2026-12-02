@@ -10,7 +10,6 @@
     },
     {
       "path": ".github/workflows/publish-hugging-face.yml",
-      "role": "public_edition_material",
       "size_bytes": 1894,
       "sha256": "5305c65a7f2df3588c06136ef2e6396a2e8a432fbdb782eda41ab70cdc42982a"
     },
@@ -31,20 +30,18 @@
     },
     {
       "path": "LICENSE",
-      "role": "public_edition_material",
       "size_bytes": 1068,
       "sha256": "020893b24fb2a5b62d2d2748f65e569e31ab7b8eeb831b5e64bb7a57e544c104"
     },
     {
       "path": "PUBLICATION.md",
-      "role": "public_edition_material",
       "size_bytes": 2652,
       "sha256": "2011e8cf78f537ef0f42257d0703e5ccf7927ec943b7f5153ca20f3d6470f476"
     },
     {
       "path": "README.md",
-      "size_bytes": 3491,
-      "sha256": "fe449e8fcfd6108870f617c563dee40134e18b11f223735076f6da9a405ea9a5"
+      "size_bytes": 3609,
+      "sha256": "e93344a5296f42b46f20d5e9ad78ce4c9260b8d2853e2866f59e62469a20aaba"
     },
     {
       "path": "RELEASE_SCOPE.txt",
@@ -54,439 +51,97 @@
     {
       "path": "code/canonical_readouts_v1.py",
       "size_bytes": 4513,
-      "sha256": "793af7b98682cb57b5efc47b5b534e86ef90725f7c3269b4fc098d76778126a6",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "793af7b98682cb57b5efc47b5b534e86ef90725f7c3269b4fc098d76778126a6"
     },
     {
       "path": "code/family_statistics.py",
       "size_bytes": 854,
-      "sha256": "2dd50ccb2d0e3819efa79e075573d8ce799ceb18011a9ba6229e0bc4bd095a83",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "2dd50ccb2d0e3819efa79e075573d8ce799ceb18011a9ba6229e0bc4bd095a83"
     },
     {
       "path": "code/frozen/PBEBench_functional_correctness.py",
       "size_bytes": 24616,
-      "sha256": "db8ab01ef70be0c4ad34610045be4c6f6adad03977921efefc16260382901322",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "archived_scoring_and_analysis_source"
-      ],
-      "limitations": [
-        "Called through portable normalized-data adapters; original operational run layout is not restored."
-      ]
+      "sha256": "db8ab01ef70be0c4ad34610045be4c6f6adad03977921efefc16260382901322"
     },
     {
       "path": "code/frozen/PBEBench_primitives.py",
       "size_bytes": 4390,
-      "sha256": "9d68d96f6a86413f1f5849a4f589bc7ea009e5987555d7f14308bb851e92c043",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "archived_scoring_and_analysis_source"
-      ],
-      "limitations": [
-        "Called through portable normalized-data adapters; original operational run layout is not restored."
-      ]
+      "sha256": "9d68d96f6a86413f1f5849a4f589bc7ea009e5987555d7f14308bb851e92c043"
     },
     {
       "path": "code/frozen/PBEBench_utils.py",
       "size_bytes": 215,
-      "sha256": "418c27074bdcad4a3a3a1ff3a532b0ee7e9f46a2f5d41cf6da7908e5b8673b90",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "archived_scoring_and_analysis_source"
-      ],
-      "limitations": [
-        "Called through portable normalized-data adapters; original operational run layout is not restored."
-      ]
+      "sha256": "418c27074bdcad4a3a3a1ff3a532b0ee7e9f46a2f5d41cf6da7908e5b8673b90"
     },
     {
       "path": "code/frozen/analyze_panel.py",
       "size_bytes": 8111,
-      "sha256": "b6be13e25962d341bc24286c9d42b688487de49c62509598add793baa66d57aa",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "archived_scoring_and_analysis_source"
-      ],
-      "limitations": [
-        "Called through portable normalized-data adapters; original operational run layout is not restored."
-      ]
+      "sha256": "b6be13e25962d341bc24286c9d42b688487de49c62509598add793baa66d57aa"
     },
     {
       "path": "code/frozen/functional_score.py",
       "size_bytes": 1576,
-      "sha256": "b1fffcb1ec769693cd6100423d9ba3030ce1976674e62a1c9e0cb2cf6ccee904",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "archived_scoring_and_analysis_source"
-      ],
-      "limitations": [
-        "Called through portable normalized-data adapters; original operational run layout is not restored."
-      ]
+      "sha256": "b1fffcb1ec769693cd6100423d9ba3030ce1976674e62a1c9e0cb2cf6ccee904"
     },
     {
       "path": "code/native_score.py",
       "size_bytes": 8581,
-      "sha256": "3174025e5904cbd7a5f5f31385facd6a2fb7e4c64d4f857a3e1381fe792c3425",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "3174025e5904cbd7a5f5f31385facd6a2fb7e4c64d4f857a3e1381fe792c3425"
     },
     {
       "path": "data/analysis_contract.json",
       "size_bytes": 2169,
-      "sha256": "4a6991cad6350c7c6fb29c5b0a9d8f0929f3e4b0149f9c05b720970b801ee1cd",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "4a6991cad6350c7c6fb29c5b0a9d8f0929f3e4b0149f9c05b720970b801ee1cd"
     },
     {
       "path": "data/base_variants.jsonl",
       "size_bytes": 965314,
-      "sha256": "9cd4c40b7a1468a699c40a6aacda61e73e507868d2b9cf02ad98cbbda89006d1",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "960_arm_certificates",
-        "480_paired_base_variants"
-      ],
-      "limitations": []
+      "sha256": "9cd4c40b7a1468a699c40a6aacda61e73e507868d2b9cf02ad98cbbda89006d1"
     },
     {
       "path": "data/broader_inputs.jsonl",
       "size_bytes": 533575,
-      "sha256": "520948e896fa37c8d0389b035ad84afc9a741a20c9e3ecf8173f49771b421fe5",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "7680_reference_labels",
-        "3840_sequential_two_rule_activation_checks"
-      ],
-      "limitations": []
+      "sha256": "520948e896fa37c8d0389b035ad84afc9a741a20c9e3ecf8173f49771b421fe5"
     },
     {
       "path": "data/certificate_records.jsonl",
       "size_bytes": 648598,
-      "sha256": "dab7802e8005f615c3b0f3c7dac92d34ffe547b2f9b8f55e1fcd101c4de5b850",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "960_arm_certificates",
-        "480_paired_base_variants"
-      ],
-      "limitations": []
+      "sha256": "dab7802e8005f615c3b0f3c7dac92d34ffe547b2f9b8f55e1fcd101c4de5b850"
     },
     {
       "path": "data/construction_audit.csv",
       "size_bytes": 49640,
-      "sha256": "de6d2a61a2b518f8d04b0351b290a19d684c16a704d9aa8eec6cb2bf5bbd9ff9",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "960_arm_certificates",
-        "480_paired_base_variants"
-      ],
-      "limitations": []
+      "sha256": "de6d2a61a2b518f8d04b0351b290a19d684c16a704d9aa8eec6cb2bf5bbd9ff9"
     },
     {
       "path": "data/families.jsonl",
       "size_bytes": 309171,
-      "sha256": "c6f7814d9085f597b81d310115cf42f03efe95f7c7cdec48cacdffb69b5198b7",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "120_family_task_and_witness_specifications"
-      ],
-      "limitations": []
+      "sha256": "c6f7814d9085f597b81d310115cf42f03efe95f7c7cdec48cacdffb69b5198b7"
     },
     {
       "path": "data/model_contract.json",
       "size_bytes": 11284,
-      "sha256": "b33554033c16b56605bd384a885001d052b3a0e346487ade40b4ff9ff354466a",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "none",
-      "reproduces": [
-        "pinned_inference_configuration_or_prompt"
-      ],
-      "limitations": [
-        "CPU replay does not regenerate model trajectories."
-      ]
+      "sha256": "b33554033c16b56605bd384a885001d052b3a0e346487ade40b4ff9ff354466a"
     },
     {
       "path": "data/native1008.csv",
       "size_bytes": 387271,
-      "sha256": "76faa6b2f0f35874a840c11e1ef6cd3180d1665a856dc64e97293492a92a0343",
-      "cohort": [
-        "saved_archive"
-      ],
-      "count_base": [
-        5
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "1008_task_certificate_audit"
-      ],
-      "limitations": []
+      "sha256": "76faa6b2f0f35874a840c11e1ef6cd3180d1665a856dc64e97293492a92a0343"
     },
     {
       "path": "data/selected_programs.csv",
       "size_bytes": 656183,
-      "sha256": "94ca7ea378fce2954520f6641505440257bbb1529257f36ea66fc37dd4892e67",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "94ca7ea378fce2954520f6641505440257bbb1529257f36ea66fc37dd4892e67"
     },
     {
       "path": "data/synthesis_instruction.txt",
       "size_bytes": 938,
-      "sha256": "4fb7efda45f0beb0978934612eeeca36e73da3d87f4977c17dd5f4d386318f11",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "none",
-      "reproduces": [
-        "pinned_inference_configuration_or_prompt"
-      ],
-      "limitations": [
-        "CPU replay does not regenerate model trajectories."
-      ]
+      "sha256": "4fb7efda45f0beb0978934612eeeca36e73da3d87f4977c17dd5f4d386318f11"
     },
     {
       "path": "data/trajectories.jsonl.gz",
       "size_bytes": 26517321,
-      "sha256": "6d9c9af078d6ec25bb8f1e95894ed07dbd879c2e3d77b7dc5afe0081cf57ed7d",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": [
-        "1,440 new records have rendered prompt text; 480 base-five records retain token IDs, reconstructed user text and hashes without that field.",
-        "Normalized observations; original raw runtime layouts are not restored."
-      ]
+      "sha256": "6d9c9af078d6ec25bb8f1e95894ed07dbd879c2e3d77b7dc5afe0081cf57ed7d"
     },
     {
       "path": "docs/asset-manifest.csv",
@@ -495,8 +150,8 @@
     },
     {
       "path": "docs/companion.json",
-      "size_bytes": 18174,
-      "sha256": "199d8e297f131bc24e2c8a78089cf411efd8a559d35baac7e9da9791047bfbde"
+      "size_bytes": 17571,
+      "sha256": "2523b426d909caa15211e91d65bf2842a0f63afdad86c1c109ac7a728ee78585"
     },
     {
       "path": "docs/figures/construction.pdf",
@@ -530,18 +185,28 @@
     },
     {
       "path": "docs/report.en.md",
-      "size_bytes": 7168,
-      "sha256": "5899048bb85a0e54117caff73e093ccc1da2dfb29c4193303f194722258ea88e"
+      "size_bytes": 7223,
+      "sha256": "7daa679288da875c1331462efd5f48caabccb1d4e3ab33d192fe0edaba26f2cf"
+    },
+    {
+      "path": "docs/report.en.pdf",
+      "size_bytes": 295068,
+      "sha256": "304eb43fe4ebfe3de9c36750a1a04f6806dee42d7bf31f50e6804c9472ac4704"
     },
     {
       "path": "docs/report.zh.md",
-      "size_bytes": 6747,
-      "sha256": "70def9c1c449af4a4117afba97e7ef25dbda0a546a71f2ab3c523dd762dec290"
+      "size_bytes": 6749,
+      "sha256": "e4803985fc8ba7aa6cbf6f0843066f7f888630c2f1c60688c5299e0f57a3d5d1"
+    },
+    {
+      "path": "docs/report.zh.pdf",
+      "size_bytes": 444278,
+      "sha256": "0fc1373ef615b1785b91c526f275a2fef9dbd82c74691c8933fa4654f546616e"
     },
     {
       "path": "docs/reproduction.md",
-      "size_bytes": 2851,
-      "sha256": "271af4d214f462ab0eebaa87d309cc2dc16474b128e4c332132ba5fafc226ea3"
+      "size_bytes": 2883,
+      "sha256": "1741084117c2b9fb17f025e7e65370114e67d6a4198168d646db4ff7b3a51095"
     },
     {
       "path": "docs/reproduction_report.json",
@@ -556,29 +221,10 @@
     {
       "path": "fixtures/end_to_end.json",
       "size_bytes": 5396,
-      "sha256": "de641ad2106e9b1fdc9e64214f0938a20e02f230ba4db88291e9c6a60dda59cf",
-      "cohort": [
-        "figure1_worked_family"
-      ],
-      "count_base": [
-        5
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B replay_fixture.py",
-      "reproduces": [
-        "one_rule_enumeration",
-        "two_rule_witness",
-        "saved_output_selection",
-        "displayed_and_new_input_execution"
-      ],
-      "limitations": []
+      "sha256": "de641ad2106e9b1fdc9e64214f0938a20e02f230ba4db88291e9c6a60dda59cf"
     },
     {
       "path": "licenses/CC-BY-4.0.txt",
-      "role": "public_edition_material",
       "size_bytes": 18656,
       "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
     },
@@ -590,266 +236,70 @@
     {
       "path": "provenance/ANALYSIS_HISTORY.json",
       "size_bytes": 4314,
-      "sha256": "9b8872616c8a65248574431a62ddf41338651b20af31edf1eb5689d517cf55ff",
-      "cohort": [
-        "original_validation"
-      ],
-      "count_base": [],
-      "models": [],
-      "replay_entrypoint": "none",
-      "reproduces": [
-        "historical_analysis_plan_transcription"
-      ],
-      "limitations": [
-        "Transcription of the earlier manuscript, not an original preregistration or bootstrap-index file."
-      ]
+      "sha256": "9b8872616c8a65248574431a62ddf41338651b20af31edf1eb5689d517cf55ff"
     },
     {
       "path": "provenance/NORMALIZATION.json",
       "size_bytes": 1289,
-      "sha256": "10c7e5e51c9b62b4c59f76bc90c2ece4813ababcc687394757f07359279e87ce",
-      "cohort": [
-        "historical_release_verification"
-      ],
-      "count_base": [],
-      "models": [],
-      "replay_entrypoint": "none",
-      "reproduces": [
-        "versioned_provenance_record"
-      ],
-      "limitations": [
-        "Retained record from a prior release; current execution logs are supplied separately to the authors."
-      ]
+      "sha256": "10c7e5e51c9b62b4c59f76bc90c2ece4813ababcc687394757f07359279e87ce"
     },
     {
       "path": "replay_fixture.py",
       "size_bytes": 5708,
-      "sha256": "4a35106cc2c0d8e84222c037ec56b6157b489fc91d2d19fd12e5a6c686216eb8",
-      "cohort": [
-        "figure1_worked_family"
-      ],
-      "count_base": [
-        5
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B replay_fixture.py",
-      "reproduces": [
-        "one_rule_enumeration",
-        "two_rule_witness",
-        "saved_output_selection",
-        "displayed_and_new_input_execution"
-      ],
-      "limitations": []
+      "sha256": "4a35106cc2c0d8e84222c037ec56b6157b489fc91d2d19fd12e5a6c686216eb8"
     },
     {
       "path": "reproduce.py",
       "size_bytes": 16662,
-      "sha256": "91998c900c54b85fd13551014abc16038de947c7741fea192309bf26edce2fb5",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "91998c900c54b85fd13551014abc16038de947c7741fea192309bf26edce2fb5"
     },
     {
       "path": "requirements.txt",
       "size_bytes": 15,
-      "sha256": "99f43573522565d7c480efd1f954892948033915df6a4e685327e995d3396eb6",
-      "cohort": [
-        "release_documentation"
-      ],
-      "count_base": [],
-      "models": [],
-      "replay_entrypoint": "none",
-      "reproduces": [
-        "instructions_or_version_history"
-      ],
-      "limitations": []
+      "sha256": "99f43573522565d7c480efd1f954892948033915df6a4e685327e995d3396eb6"
     },
     {
       "path": "results/BROADER_PANEL_READABLE.csv",
       "size_bytes": 2275,
-      "sha256": "b2ed0a1e44acebb2c4c85e826be278a529bc9e72878cb8df6e7b2305d419bfc9",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "b2ed0a1e44acebb2c4c85e826be278a529bc9e72878cb8df6e7b2305d419bfc9"
     },
     {
       "path": "results/PRIMARY_PANEL_READABLE.csv",
       "size_bytes": 1366,
-      "sha256": "16868778301c28cdb7441572059229e3610903cd426bad122cad2eeb33c09102",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "16868778301c28cdb7441572059229e3610903cd426bad122cad2eeb33c09102"
     },
     {
       "path": "results/base_only_solution_counts.csv",
       "size_bytes": 43845,
-      "sha256": "868346768fdb71fa0c80c52beee3c09ab685f14fe70f968f2c302e6bed73f144",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "960_arm_certificates",
-        "480_paired_base_variants"
-      ],
-      "limitations": []
+      "sha256": "868346768fdb71fa0c80c52beee3c09ab685f14fe70f968f2c302e6bed73f144"
     },
     {
       "path": "results/broader_original_immutable.json",
       "size_bytes": 162066,
-      "sha256": "db2c1c28672538d8144e8905bde9f885065d58fd4b20c7c302218372e8b2e30e",
-      "cohort": [
-        "original_validation"
-      ],
-      "count_base": [
-        5
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think",
-        "Phi-4-mini-reasoning"
-      ],
-      "replay_entrypoint": "none",
-      "reproduces": [
-        "recorded_original_broader_input_summary"
-      ],
-      "limitations": [
-        "Original uncertainty schedule retained as a summary; count-panel replay uses its own resampling schedule."
-      ]
+      "sha256": "db2c1c28672538d8144e8905bde9f885065d58fd4b20c7c302218372e8b2e30e"
     },
     {
       "path": "results/family_paired_differences.csv",
       "size_bytes": 322677,
-      "sha256": "10aacaa32c80bef20442cb7d1aadd97fe1cccbb2131dba0d85ca525bb787b9f3",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "10aacaa32c80bef20442cb7d1aadd97fe1cccbb2131dba0d85ca525bb787b9f3"
     },
     {
       "path": "results/paired_effects.csv",
       "size_bytes": 64158,
-      "sha256": "5085090c3147e28f00184546201d6b1d7e06b7bcc70b42a9e468625b266f4b90",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "5085090c3147e28f00184546201d6b1d7e06b7bcc70b42a9e468625b266f4b90"
     },
     {
       "path": "results/per_family_metrics.csv",
       "size_bytes": 434378,
-      "sha256": "18e2ebd712fd2cebe6f7e766acc2d67707d29eebbf5a28ae00a0ed34aee008d6",
-      "cohort": [
-        "example_count_panel"
-      ],
-      "count_base": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "models": [
-        "Qwen3-8B",
-        "Olmo-3-7B-Think"
-      ],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "saved_output_count_panel_evaluation"
-      ],
-      "limitations": []
+      "sha256": "18e2ebd712fd2cebe6f7e766acc2d67707d29eebbf5a28ae00a0ed34aee008d6"
     },
     {
       "path": "scripts/package_release.py",
-      "role": "public_edition_material",
       "size_bytes": 2790,
       "sha256": "acd2bf73ad435b0b05caf0b5973c0b74b183f5a50c0d3ea332c9a3ee492cedf3"
     },
     {
       "path": "scripts/publish_space.py",
-      "role": "public_edition_material",
       "size_bytes": 5419,
       "sha256": "e0bae04da43d16062a0118f3c6aafd5b1744ebd70cada6db278288385950f5eb"
     },
@@ -860,63 +310,38 @@
     },
     {
       "path": "scripts/render_reports.py",
-      "role": "public_edition_material",
-      "size_bytes": 2109,
-      "sha256": "46139f9427ed42f2e4b1c81c77dfbc038318989c66798db587a844bc55b38055"
+      "size_bytes": 3167,
+      "sha256": "f15e013916d57e60ce11e6e73c5c9afda754a1ee0c5405127934b17674e50e92"
     },
     {
       "path": "space/README.md",
-      "size_bytes": 1346,
-      "sha256": "641548cc8ad5bdb7f3699abf149f3aaccb877fd051e46d64b1795c8a38959ac7"
+      "size_bytes": 1594,
+      "sha256": "d1bbe777c866f26ba2cc14a6847b25263bacc97b8dd86a6b7d53ecb4db2519d2"
     },
     {
       "path": "space/explore.js",
-      "role": "public_edition_material",
       "size_bytes": 1624,
       "sha256": "4e7a3d712bf7a7747ac7dacefe2e19e69de14afcb4ae826de163bd7703ff7e9e"
     },
     {
       "path": "space/index.html",
-      "size_bytes": 4535,
-      "sha256": "f4a4c45c69dc49fef1233910a8e76d64dabba10729706d334057cc25acd3f3b6"
+      "size_bytes": 4528,
+      "sha256": "4046faf815235201d15dba17bb282233c00f953a900c6e23d1712c4be43032da"
     },
     {
       "path": "space/style.css",
-      "role": "public_edition_material",
       "size_bytes": 9253,
       "sha256": "5071739230e76b4e928725ae3da566fa0a0cd5f0680b4a6b4a57d3785f13ce65"
     },
     {
       "path": "verify_manifest.py",
       "size_bytes": 1466,
-      "sha256": "ca7cd1faea2195c447c5d3596b125fd8bc93ff9a2db050403e71602c3f27ffb9",
-      "cohort": [],
-      "count_base": [],
-      "models": [],
-      "replay_entrypoint": "python -B verify_manifest.py",
-      "reproduces": [
-        "current_file_hashes_and_sizes"
-      ],
-      "limitations": []
+      "sha256": "ca7cd1faea2195c447c5d3596b125fd8bc93ff9a2db050403e71602c3f27ffb9"
     },
     {
       "path": "worked_case.json",
       "size_bytes": 9537,
-      "sha256": "6c80328e4c960f1b3a0d26d499cc7ef0d2e091203f48a18b6bc39988fd4851a5",
-      "cohort": [
-        "identity_constraint_worked_case"
-      ],
-      "count_base": [
-        3,
-        4,
-        5
-      ],
-      "models": [],
-      "replay_entrypoint": "python -B reproduce.py --out replay",
-      "reproduces": [
-        "shortcut_return_and_identity_constraint_certificate"
-      ],
-      "limitations": []
+      "sha256": "6c80328e4c960f1b3a0d26d499cc7ef0d2e091203f48a18b6bc39988fd4851a5"
     }
   ],
   "result_scope": {

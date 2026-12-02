@@ -1,46 +1,73 @@
-"""Render offline companions from the same source as the bilingual research website."""
+"""Render both offline reports from the same content as the published website."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "docs"
-source = json.loads((DOC / "companion.json").read_text(encoding="utf-8"))
 
 
-def emit(locale):
-    def local(value):
-        return value[locale] if isinstance(value, dict) else str(value)
+def render(root, language):
+    docs = root / "docs"
+    report = json.loads((docs / "companion.json").read_text(encoding="utf-8"))
+    edition = report["article"]
+    copy = report["locales"][language]
+    english = language == "en"
 
-    copy = source["locales"][locale]
-    article = source["article"]
-    out = ["# " + copy["title"], f"Wenzhang Du · arXiv:2611.24975v1 · v{article['version']} · {article['updated']}", copy["summary"]]
-    for part in source["sections"]:
-        out.append("## " + local(part["title"]))
-        out.extend(part["paragraphs"][locale])
-        for block in part["blocks"]:
-            kind = block["type"]
-            if kind == "figure":
-                out.append(f"![{local(block['alt'])}](figures/{Path(block['file']).name})")
-                out.append(local(block["caption"]))
-            elif kind == "table":
-                def row(cells):
-                    return "| " + " | ".join(local(c).replace("|", "\\|") for c in cells) + " |"
-                rows = [row(block["columns"]), row(["---"] * len(block["columns"]))]
-                out.append("\n".join(rows + [row(c) for c in block["rows"]]))
-                out.append(local(block["caption"]))
-            elif kind == "steps":
-                for i, step in enumerate(block["steps"], 1):
-                    out.append(f"{i}. **{local(step['title'])}**  {local(step['text'])}" +
-                               ("  `" + step["formula"] + "`" if "formula" in step else ""))
-            elif kind == "code":
-                out.append("```sh\n" + block["code"] + "\n```")
-            else:
-                raise ValueError(kind)
-    out.append("## " + ("Sources" if locale == "en" else "资料来源"))
-    out.append("\n".join(f"- [{local(s['label'])}]({s['url']})" for s in source["sources"]))
-    (DOC / f"report.{locale}.md").write_bytes(("\n\n".join(out) + "\n").encode())
+    def label(value):
+        return value[language] if isinstance(value, dict) else str(value)
+
+    def link(text, url):
+        return f"[{text}]({url})"
+
+    def figure_path(file):
+        filename = Path(file).name
+        for candidate in (Path("figures") / filename, Path("../figures") / filename,
+                          Path("../figures") / Path(filename).with_suffix(".svg")):
+            if (docs / candidate).is_file():
+                return candidate.as_posix()
+        raise FileNotFoundError(file)
+
+    def table_row(row):
+        return "| " + " | ".join(label(cell).replace("|", "\\|") for cell in row) + " |"
+
+    def blocks(block):
+        kind = block["type"]
+        if kind == "figure":
+            yield f"![{label(block['alt'])}]({figure_path(block['file'])})"
+            yield label(block["caption"])
+        elif kind == "table":
+            yield label(block["caption"])
+            yield "\n".join(table_row(row) for row in
+                            [block["columns"], ["---"] * len(block["columns"]), *block["rows"]])
+        elif kind == "steps":
+            for index, step in enumerate(block["steps"], start=1):
+                formula = ("  `" + step["formula"] + "`") if step.get("formula") else ""
+                yield f"{index}. **{label(step['title'])}**  {label(step['text'])}{formula}"
+        elif kind == "code":
+            yield "~~~sh\n" + block["code"] + "\n~~~"
+        elif kind == "links":
+            yield " · ".join(link(label(item["label"]), item["url"]) for item in block["items"])
+        else:
+            raise ValueError(kind)
+        if block.get("source"):
+            yield link("Source" if english else "来源", block["source"])
+
+    name = "Download the report PDF" if english else "下载报告 PDF"
+    output = ["# " + copy["title"], f"Wenzhang Du · v{edition['version']} · {edition['updated']}",
+              link(name, f"report.{language}.pdf"), copy["summary"]]
+    for section in report["sections"]:
+        output.append("## " + label(section["title"]))
+        paragraphs = section["paragraphs"][language]
+        for index in range(len(paragraphs) + 1):
+            if index:
+                output.append(paragraphs[index-1])
+            for block in section.get("blocks", []):
+                if block.get("afterParagraph", len(paragraphs)) == index:
+                    output.extend(blocks(block))
+    output.append("## " + ("References and materials" if english else "引用与材料"))
+    output.append("\n".join("- " + link(label(item["label"]), item["url"]) for item in report["sources"]))
+    (docs / f"report.{language}.md").write_bytes(("\n\n".join(output) + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":
-    for language in ("en", "zh"):
-        emit(language)
+    for locale in ("en", "zh"):
+        render(ROOT, locale)

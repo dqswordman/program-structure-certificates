@@ -1,21 +1,25 @@
 {
   "article": {
-    "version": "1.0.2",
+    "version": "1.1.0",
     "published": "2026-11-20",
     "updated": "2026-12-01",
     "updateNote": {
-      "en": "This edition names the comparison and its unit at the point where each result is interpreted. Figure captions identify how the paired observations were formed.",
-      "zh": "本版在解读结果处说明比较对象和计量单位，图注交代哪些观测构成配对。"
+      "en": "The comparison distinguishes a certified minimum from a model’s behavior on new strings.",
+      "zh": "分别检验样例所需的最短程序与模型在新字符串上的实际表现。"
+    },
+    "downloads": {
+      "en": "assets/reports/program-structure-certificates/report.en.pdf",
+      "zh": "assets/reports/program-structure-certificates/report.zh.pdf"
     }
   },
   "locales": {
     "en": {
-      "title": "Certifying when a second replacement rule is required",
-      "summary": "Change the sixth demonstration while keeping the same two-rule reference program. A finite search checks that every legal one-rule alternative fails. With five shared examples across 120 families, Qwen3-8B completed 67 control tasks and 12 tasks requiring both rules, yet its success on a hidden distinguishing pair rose 9.17 percentage points."
+      "title": "One changed example can rule out every one-rule program",
+      "summary": "A two-rule program can generate six examples that a single rule also fits. Exhausting the legal one-rule alternatives certifies when changing the sixth example makes two rules necessary. With five shared examples in 120 matched families, Qwen3-8B solved 67 control tasks and 12 certified two-rule tasks. Its success on a hidden distinguishing pair rose 9.17 percentage points, yet agreement with the reference on new strings activating both rules was only 2.76% in the two-rule condition. Those tests measure different kinds of success."
     },
     "zh": {
-      "title": "怎样证明第二条字符串替换规则必不可少",
-      "summary": "固定同一个双规则参考程序，更换第六个示例，再穷举检查全部合法单规则是否都会失败。在共享五个示例的 120 个家族中，Qwen3-8B 完成了 67 道对照题、12 道确实需要双规则的题，而在用于区分程序的隐藏样例上，成功率提高了 9.17 个百分点。"
+      "title": "只改一个示例，就能排除全部单规则程序",
+      "summary": "用两条规则生成的六个示例，可能用一条规则也能全部解释。穷举每个合法的单规则程序，可以证明更换第六个示例后，两条规则是否确实必需。在共享五个示例的 120 个家族里，Qwen3-8B 解出了 67 道对照题、12 道确实需要双规则的题。它通过隐藏区分样例的比例上升 9.17 个百分点，但在两条参考规则都被触发的新字符串上，双规则题的输出一致率只有 2.76%。三种测试衡量的是不同的能力。"
     }
   },
   "artifact": {
@@ -55,17 +59,17 @@
     {
       "id": "worked-example",
       "title": {
-        "en": "One changed example eliminates a shortcut",
-        "zh": "一个示例怎样排除捷径"
+        "en": "Two explanations fit until the sixth example changes",
+        "zh": "两个解释都能拟合题面，直到第六个示例改变"
       },
       "paragraphs": {
         "en": [
-          "A task shows six input–output pairs. Five stay fixed. In the control, the sixth maps iiiexa to iiiazy. Replacing exa with azy fits all six, but so does a longer program that first replaces ex with azw and then wa with y. The displayed outputs alone allow either explanation.",
-          "In the matched separation task the final pair becomes wbawex → wbayzw. The shortcut leaves wbawex unchanged. The two-step program produces wbawazw after its first rule and wbayzw after its second. All other demonstrations stay fixed. The figure traces both explanations on this archived task."
+          "RobustFill learns string transformations from examples. Here the question is what the examples logically require within a specified language. A model can match every displayed output with a shortcut whenever those outputs also admit a shorter program. Holding the reference program fixed while replacing one example changes that requirement in a way that can be proved before either model runs.",
+          "In the control task, replacing exa with azy explains all six demonstrations, including iiiexa → iiiazy. The two-rule reference also fits. Substitute wbawex → wbayzw for the last pair. Now the shortcut leaves the input unchanged, whereas the reference first produces wbawazw and then wbayzw. The first five demonstrations are identical."
         ],
         "zh": [
-          "一道题给出六对输入输出，其中五对保持不变。对照题的第六对是 iiiexa → iiiazy。把 exa 换成 azy 就能解释全部六对。先把 ex 换成 azw、再把 wa 换成 y，也能解释它们。仅凭这组展示结果，两种解释都成立。",
-          "在配对的分离题中，把最后一组换成 wbawex → wbayzw。单规则捷径会原样保留输入；两步程序先得到 wbawazw，再得到 wbayzw。其余五组样例全部相同。下图给出了这对归档任务的完整构造。"
+          "RobustFill 从输入输出示例学习字符串变换。这里要问的是，在规定的规则语言里，示例本身要求怎样的程序。只要题面还容许更短的解释，模型就可能靠捷径答对全部展示样例。固定参考程序、只换一个示例，可以在运行模型前证明题目对程序长度的要求发生了什么变化。",
+          "对照题的六个展示样例都容许把 exa 替换为 azy，例如 iiiexa → iiiazy。双规则参考程序也能解释全部样例。把最后一对换成 wbawex → wbayzw，捷径就会原样返回输入，参考程序则先得到 wbawazw，再得到 wbayzw。前五个示例完全相同。"
         ]
       },
       "blocks": [
@@ -79,8 +83,8 @@
             "zh": "图中比较对照与分离样例，以及单规则捷径和双规则参考程序。"
           },
           "caption": {
-            "en": "Figure 1. Read the last demonstration under each program. Both programs fit the control, but only the two-step reference produces wbayzw on the changed input. Enumeration checks every legal single rule.",
-            "zh": "图 1。分别用两个程序处理最后一个展示样例。两者都符合对照题，换题后只有两步参考程序能在该输入上产生 wbayzw。穷举检查涵盖所有合法的单条规则。"
+            "en": "Five examples and the reference program stay fixed. The replacement sixth example defeats the one-rule shortcut. Exhaustive testing of all legal single rules, together with the two-rule witness, establishes the new minimum.",
+            "zh": "固定五个示例和参考程序，新换的第六例排除了图中的单规则捷径。穷举所有合法单规则，再执行双规则见证程序，才确立新的最短长度。"
           },
           "source": "https://github.com/dqswordman/program-structure-certificates/blob/v1.0.0/fixtures/end_to_end.json"
         }
@@ -89,17 +93,17 @@
     {
       "id": "certification",
       "title": {
-        "en": "A finite certificate for minimum length",
-        "zh": "最短程序长度的有限穷举证明"
+        "en": "A lower bound from enumeration, an upper bound from execution",
+        "zh": "穷举给出下界，执行参考程序给出上界"
       },
       "paragraphs": {
         "en": [
-          "Here a rule replaces every non-overlapping occurrence of a literal string. Rules run in sequence. The study fixes a finite alphabet, a left-hand side of one to three characters and a right-hand side of up to three. A changed output rules out the empty program. The verifier enumerates the legal one-rule explanations and executes a two-rule witness.",
-          "One legal single rule fits the control and none fits its partner. A changed output also excludes the empty program. Because the reference executes successfully in both tasks, these checks fix the minimum lengths at one and two. The verifier uses only the displayed pairs, before either model sees them. Its guarantee is relative to the specified replacement language and rule lengths."
+          "One rule replaces all non-overlapping occurrences of a literal string. The alphabet is finite, the left side has one to three characters and the right side has at most three. For each task the verifier enumerates every legal rule and tests it against all displayed pairs. Any changed output rules out the zero-rule identity.",
+          "The control has a surviving one-rule solution. Its partner has none, and the executable two-rule reference succeeds on both. Together these checks establish minimum lengths one and two. They say exactly what is identifiable about length in this language, even when several programs share that minimum."
         ],
         "zh": [
-          "每条规则替换字符串中所有互不重叠的字面匹配，多条规则按顺序执行。研究固定有限字母表，左侧长度为一至三个字符，右侧长度最多三个字符。一组发生变化的输出即可排除空程序。验证器随后枚举全部合法单规则解释，并实际执行一个双规则解。",
-          "对照题有一条合法单规则解。在与它配对的另一道题上，单规则解为零。至少有一个输出发生变化，也排除了空程序。两步参考程序在两道题上都能执行并通过，因此最短解分别为一条和两条规则。核验发生在模型看到题目之前，只用展示样例。这个保证限于预先规定的替换语言及规则长度。"
+          "一条规则会替换某个字面串的所有不重叠出现。字母表有限，规则左侧含一至三个字符，右侧至多三个。验证器枚举每条合法规则，检查它能否解释全部展示样例。只要有一个输出改变，就可以排除零规则的恒等程序。",
+          "对照题至少有一条单规则解，配对题没有单规则解，已知的双规则程序则在两题都能运行成功。上下界相合，最短长度因而分别为一与二。即使同一长度还存在多个解，长度结论在这套语言内仍成立。"
         ]
       },
       "blocks": []
@@ -107,19 +111,17 @@
     {
       "id": "results",
       "title": {
-        "en": "Displayed tasks and hidden distinguishing pairs",
-        "zh": "题面完成率与隐藏区分样例"
+        "en": "Displayed-task success falls while a hidden test improves",
+        "zh": "题面完成率下降，隐藏区分样例的通过率却上升"
       },
       "paragraphs": {
         "en": [
-          "The control and separation tasks share their reference program and five examples in the comparison below. Only the sixth example changes. Success on all displayed pairs, on a hidden pair deliberately chosen to distinguish programs, and on new strings measures three different behaviors. Each difference pairs tasks from the same reference family.",
-          "Each of the 120 reference families supplies matched control and separation tasks with three to six shared examples, plus one arm-specific example. The panel contains 1,440 new trajectories and 480 previously saved base-five trajectories for Qwen3-8B and Olmo-3-7B-Think. The certified comparison uses 119 families at bases three and four and all 120 at bases five and six.",
-          "With five shared examples, Qwen satisfies all displayed pairs in 67 of 120 control tasks and 12 of their partners. Olmo’s counts are 52 and 15. Both models are more likely to pass a separate input–output pair omitted from both prompts. The table pairs tasks by reference family. Differences are in percentage points, with pointwise 95% intervals."
+          "At five shared examples, each of 120 families contributes both tasks. Qwen3-8B finishes 67 control tasks and 12 two-rule tasks, a drop of 45.83 percentage points (paired 95% interval 36.67 to 55.00 points in magnitude). Olmo-3-7B-Think finishes 52 and 15, respectively. The programs are tested under the same definition of displayed success in each arm.",
+          "The held-out test uses an input–output pair chosen to expose a program difference and omitted from both prompts. Its success rate rises by 9.17 points for Qwen (4.17 to 15.00) and 11.67 for Olmo (6.67 to 17.50). Pairing is by reference family. Both estimates have pointwise intervals. Across the wider three- to six-shared-example panel, 119 families pass certification at three and four, and 120 at five and six."
         ],
         "zh": [
-          "下方比较固定参考程序和五个展示样例，只替换第六个。通过全部题面样例、通过专门用于区分程序的隐藏样例，以及处理新字符串，分别是三种不同的能力。每个差值都在同一参考程序家族内配对。",
-          "120 个参考程序家族在三至六个共享样例下各生成一对任务，并各加一个对照或分离样例。两种模型为 Qwen3-8B 和 Olmo-3-7B-Think，共有 1,440 条新轨迹和 480 条先前保存的五共享样例轨迹。三个、四个共享样例时各有 119 个家族通过配对认证，五个、六个时各有 120 个。",
-          "固定五个共享样例时，Qwen 在 120 道对照题中完成 67 道，在对应的双规则必需题中完成 12 道。Olmo 分别完成 52 道和 15 道。两种模型在另外一对从未展示的输入输出上，通过率反而提高。表中按参考程序家族配对，差值用百分点表示，并列出各项的 95% 区间。"
+          "共享五个示例时，120 个家族各提供一对题。Qwen3-8B 在对照题和双规则题上分别完成 67 道和 12 道，下降 45.83 个百分点（下降幅度的配对 95% 区间为 36.67 至 55.00）。Olmo-3-7B-Think 分别完成 52 道和 15 道。两侧都要求程序满足全部题面样例。",
+          "隐藏测试专门选择能区分程序的输入输出对，两份提示均未展示它。Qwen 的通过率上升 9.17 个百分点（4.17 至 15.00），Olmo 上升 11.67（6.67 至 17.50）。差值按参考家族配对，给出逐项区间。在共享三个到六个示例的完整实验中，共享三或四个时有 119 个家族通过认证，共享五或六个时有 120 个。"
         ]
       },
       "blocks": [
@@ -184,17 +186,17 @@
     {
       "id": "beyond-the-witness",
       "title": {
-        "en": "Behavior on new strings",
-        "zh": "程序在新字符串上的表现"
+        "en": "Scope of the certificate on unseen strings",
+        "zh": "证书能说明什么，新字符串还要测什么"
       },
       "paragraphs": {
         "en": [
-          "The hidden pair was chosen to distinguish programs. A second evaluation draws 32 uniform strings and 32 strings that activate both reference rules for each family. Uniform-input agreement falls in every model and base-count setting. Of the 3,840 uniform inputs, 3,325 map to themselves under the reference.",
-          "On strings that activate both reference rules, programs returned for the separation task agree with the reference on only 1.93–5.78% of inputs across settings. With five shared examples, agreement is 2.76% for Qwen and 2.01% for Olmo. Passing one test chosen to expose a shortcut leaves substantial uncertainty about what the program does on other strings."
+          "A deliberately distinguishing pair tests one behavior. A separate evaluation draws 32 uniform inputs and 32 inputs that activate both reference rules per family. With five shared examples, agreement on the second group is 2.76% for Qwen and 2.01% for Olmo in the two-rule condition. Across settings it ranges from 1.93% to 5.78%.",
+          "Of the 3,840 uniform inputs, 3,325 are unchanged by the reference, so input selection changes what agreement can reveal. The certificate concerns the shortest explanation of the displayed examples. Performance on new strings requires specifying the distribution of those strings."
         ],
         "zh": [
-          "隐藏见证配对是为区分程序而选择的。第二组评估则为每个家族抽取 32 个均匀输入和 32 个能触发两条规则的输入。在全部模型和共享样例数设置下，均匀输入上的一致率都下降。3,840 个均匀输入中，有 3,325 个经过参考程序后保持原样。",
-          "在同时触发两条参考规则的字符串上，各设置中双规则必需题所得程序与参考程序的输出一致率只有 1.93%–5.78%。固定五个共享样例时，Qwen 为 2.76%，Olmo 为 2.01%。即使通过专门用来识别捷径的一道测试，仍很难据此推断程序在其他字符串上会做什么。"
+          "专门挑出的区分样例只检验一种行为。另一项测试为每个家族抽取 32 个均匀输入和 32 个同时触发两条参考规则的输入。共享五个示例时，在双规则题上，Qwen 在第二类输入上的一致率为 2.76%，Olmo 为 2.01%。所有设置的范围为 1.93% 至 5.78%。",
+          "3,840 个均匀输入中，有 3,325 个在参考程序下保持原样。选哪些输入，直接决定一致率能检验什么。证书证明的是展示样例所需要的最短解释。程序到了新字符串上表现如何，还要给出这些字符串的分布。"
         ]
       },
       "blocks": []
@@ -202,15 +204,15 @@
     {
       "id": "identity",
       "title": {
-        "en": "An unchanged output can rule out a shorter program",
-        "zh": "输出不变的示例也能排除短程序"
+        "en": "An unchanged output can eliminate a shortcut",
+        "zh": "一个原样输出也能排除捷径"
       },
       "paragraphs": {
         "en": [
-          "In another family, the reference replaces f with fdd and then db with c. The displayed string iyxbdc stays unchanged. The candidate rule b → dc would return iyxdcdc, so this apparently uneventful example excludes it. Removing the example at the smaller demonstration counts restores a one-rule solution. The family was selected from this change in its certificate before examining model outcomes."
+          "In a family selected by its certificate, the reference applies f → fdd and then db → c. The displayed input iyxbdc remains iyxbdc. The competing rule b → dc would output iyxdcdc, so this unchanged example rules it out. Removing the example at smaller demonstration counts restores a one-rule explanation. The choice of family used only the certificate, before inspecting model outcomes."
         ],
         "zh": [
-          "另一组任务的参考程序先将 f 换成 fdd，再将 db 换成 c。输入 iyxbdc 时输出原样返回，但候选单规则 b → dc 会给出 iyxdcdc。因此，恰是这个“什么也没变”的样例排除了该候选。在较少展示样例的设置里，删掉它便重新出现单规则解。选取这个家族的依据是证书的变化，选例时尚未查看模型表现。"
+          "有个家族的参考程序依次执行 f → fdd 和 db → c，展示串 iyxbdc 保持不变。但候选规则 b → dc 会输出 iyxdcdc，因此这个看似毫无变化的示例排除了它。在展示示例较少的设置中，拿掉这一例便重新出现单规则解。选这个家族依据的是证书变化，选取时尚未查看模型结果。"
         ]
       },
       "blocks": []
@@ -218,17 +220,15 @@
     {
       "id": "replay",
       "title": {
-        "en": "Verify a certificate and replay the outcome tables",
-        "zh": "核验证书并回放结果表"
+        "en": "Run the certificate, then replay the model comparison",
+        "zh": "先核验证书，再复算模型比较"
       },
       "paragraphs": {
         "en": [
-          "Extract the release, enter its top-level folder and run the first two commands with Python 3.11 or later. The third uses NumPy and writes to a new directory. It verifies 960 certificates, 7,680 reference labels and the saved programs, then compares the three reconstructed tables with their archived counterparts.",
-          "The 120-family experiment can be replayed from the released task specifications and saved trajectories. The result map separately lists the earlier discovery and timed-search studies. For the retrospective list of 1,008 tasks, the historical sampling and filtering steps remain unresolved, which limits what that list can establish about task frequencies."
+          "The fixture runs the one-rule search and the two-rule witness on the worked pair. The saved trajectories support a different check, counting displayed and hidden successes within matched families. The archive contains 1,440 new trajectories and 480 previously saved ones. Both steps run on CPU."
         ],
         "zh": [
-          "解压版本包并进入顶层目录。用 Python 3.11 或更新版本运行前两条命令即可核对文件和图 1 实例。第三条使用 NumPy，将结果写入新目录；它复核 960 份证书、7,680 个参考标签与保存的程序，并把三张重建结果表逐一对照归档。",
-          "120 个家族的配对实验可用已发布的任务说明和模型轨迹回放。早期发现性分析和限时搜索实验另列在结果索引中。对回顾性的 1,008 项任务，历史抽样和筛选过程尚未厘清，因此无法据此可靠估计各类任务的出现频率。"
+          "示例程序对上述配对题实际执行单规则搜索和双规则见证程序。随后可以读取轨迹，在同一家族内比较题面与隐藏样例的表现。材料包括新增的 1,440 条轨迹与先前保存的 480 条。两步均可用 CPU 完成。"
         ]
       },
       "blocks": [
@@ -295,6 +295,13 @@
         "zh": "交互式证书示例"
       },
       "url": "https://huggingface.co/spaces/DQSWORDMAN/program-structure-certificates"
+    },
+    {
+      "label": {
+        "en": "RobustFill, learning programs from examples",
+        "zh": "RobustFill，从示例学习程序"
+      },
+      "url": "https://arxiv.org/abs/1703.07469"
     }
   ]
 }
